@@ -6,6 +6,7 @@ import { TurnstileField } from '../components/TurnstileField';
 import { Icon } from '../components/Icons';
 import { ensureAnonymousSession, rpc } from '../lib/api';
 import { loadMembership } from '../lib/membership';
+import { getSupabaseClient } from '../lib/supabase';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 
 export function IdentityTransferPage() {
@@ -72,7 +73,17 @@ export function IdentityTransferPage() {
               }
               try {
                 const state = await loadMembership();
-                if (!state) throw new Error('身份状态暂未同步');
+                if (!state) {
+                  const { data } = await getSupabaseClient().auth.getSession();
+                  if (data.session) throw new Error('身份状态暂未同步');
+                  setRecovered(false);
+                  setCode('');
+                  setCaptchaToken(undefined);
+                  setError(
+                    '身份码已兑换，但会话已失效。请使用新的身份码或恢复码。',
+                  );
+                  return;
+                }
                 queryClient.setQueryData(['membership'], state);
                 const membership = state.membership;
                 void navigate(
@@ -104,7 +115,10 @@ export function IdentityTransferPage() {
             />
           </label>
           {!recovered && <TurnstileField onToken={setCaptchaToken} />}
-          {recovered && <p role="status">身份恢复成功，正在进入友间。</p>}
+          {recovered && pending && (
+            <p role="status">身份恢复成功，正在进入友间。</p>
+          )}
+          {recovered && !pending && <p role="status">身份恢复成功。</p>}
           <Presence>
             {error && (
               <p className={recovered ? 'lead' : 'field-error'}>{error}</p>

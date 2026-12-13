@@ -14,7 +14,7 @@
     "format:check": "prettier --check .",
     "icons:generate": "node scripts/generate-pwa-icons.mjs",
     "security:scan": "node scripts/security-scan.mjs",
-    "security:audit": "node scripts/audit-production-deps.mjs",
+    "security:audit": "npm audit --omit=dev",
     "ops:monitor-check": "node scripts/monitor-health.mjs",
     "ops:monitor-alert-drill": "node scripts/integration/monitor-alert-delivery.mjs",
     "release:verify": "node scripts/verify-release.mjs",
@@ -40,7 +40,7 @@
     "lucide-react": "^1.28.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "7.18.2",
+    "react-router-dom": "7.18.7",
     "zod": "^4.4.3"
   },
   "devDependencies": {

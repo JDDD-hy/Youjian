@@ -5,6 +5,7 @@ const spaceId = '11111111-1111-4111-8111-111111111111';
 for (const scenario of [
   'success',
   'membership-retry',
+  'session-lost',
   'invalid-code',
 ] as const) {
   test(`identity recovery feedback: ${scenario}`, async ({
@@ -31,6 +32,21 @@ for (const scenario of [
         }),
       );
     });
+    await page.route('**/auth/v1/**', async (route) => {
+      if (route.request().url().includes('/logout')) {
+        await route.fulfill({ status: 204 });
+        return;
+      }
+      await route.fulfill({
+        json: {
+          access_token: 'refreshed-access',
+          refresh_token: 'refreshed-token',
+          expires_in: 3600,
+          token_type: 'bearer',
+          user: { id: '44444444-4444-4444-8444-444444444444' },
+        },
+      });
+    });
     await page.route('**/rest/v1/rpc/**', async (route) => {
       const name = new URL(route.request().url()).pathname.split('/').pop();
       let data: unknown = {};
@@ -46,6 +62,12 @@ for (const scenario of [
         data = { transferred: true };
       } else if (name === 'get_my_membership') {
         membershipRequests++;
+        if (scenario === 'session-lost') {
+          await route.fulfill({
+            json: { ok: false, error: { code: 'AUTH_REQUIRED' } },
+          });
+          return;
+        }
         if (scenario === 'membership-retry' && membershipRequests === 1) {
           await route.fulfill({
             json: { ok: false, error: { code: 'UNAVAILABLE' } },
@@ -109,7 +131,15 @@ for (const scenario of [
     await page.goto('./transfer');
     await page.getByRole('textbox').fill('a'.repeat(22));
     await page.getByRole('button', { name: '恢复到这台设备' }).click();
-    if (scenario === 'invalid-code') {
+    if (scenario === 'session-lost') {
+      await expect(page.getByText(/会话已失效/)).toBeVisible();
+      expect(membershipRequests).toBe(2);
+      await expect(page.getByRole('textbox')).toBeEditable();
+      await expect(page.getByRole('textbox')).toHaveValue('');
+      await expect(
+        page.getByRole('button', { name: '恢复到这台设备' }),
+      ).toBeEnabled();
+    } else if (scenario === 'invalid-code') {
       await expect(page.getByText('恢复码无效，请检查后重试。')).toBeVisible();
       await expect(page.getByText('身份恢复成功，正在进入友间。')).toHaveCount(
         0,
@@ -117,9 +147,7 @@ for (const scenario of [
       expect(membershipRequests).toBe(0);
     } else {
       if (scenario === 'membership-retry') {
-        await expect(
-          page.getByText('身份恢复成功，正在进入友间。'),
-        ).toBeVisible();
+        await expect(page.getByText('身份恢复成功。')).toBeVisible();
         await expect(
           page.getByText('暂时无法进入友间，请重试进入，无需再次兑换恢复码。'),
         ).toBeVisible();
