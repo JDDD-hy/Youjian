@@ -1,7 +1,13 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { IdentityTransferPage } from './IdentityTransferPage';
 import { ensureAnonymousSession, rpc } from '../lib/api';
 import { loadMembership } from '../lib/membership';
@@ -11,7 +17,20 @@ vi.mock('../lib/api', () => ({
   rpc: vi.fn(),
 }));
 vi.mock('../lib/membership', () => ({ loadMembership: vi.fn() }));
-vi.mock('../components/TurnstileField', () => ({ TurnstileField: () => null }));
+vi.mock('../lib/supabase', () => ({
+  getSupabaseClient: () => ({
+    auth: { getSession: () => Promise.resolve({ data: { session: null } }) },
+  }),
+}));
+vi.mock('../components/TurnstileField', async () => {
+  const { useEffect } = await import('react');
+  return {
+    TurnstileField({ onToken }: { onToken: (token: string) => void }) {
+      useEffect(() => onToken('test-token'), [onToken]);
+      return null;
+    },
+  };
+});
 vi.mock('../hooks/useOnlineStatus', () => ({ useOnlineStatus: () => true }));
 
 function setup() {
@@ -37,6 +56,7 @@ function setup() {
 }
 
 describe('IdentityTransferPage', () => {
+  afterEach(cleanup);
   beforeEach(() => {
     vi.resetAllMocks();
     vi.mocked(ensureAnonymousSession).mockResolvedValue({} as never);
@@ -57,6 +77,28 @@ describe('IdentityTransferPage', () => {
     expect(rpc).toHaveBeenCalledTimes(1);
     expect(client.getQueryData(['membership'])).toMatchObject({
       membership: { space_id: 'room' },
+    });
+  });
+
+  it('accepts a new code after session loss without replaying the redeemed code', async () => {
+    vi.mocked(loadMembership)
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({
+        membership: { space_id: 'room' },
+        latest_disabled_membership: null,
+      } as never);
+    setup();
+    await screen.findByText(/会话已失效/);
+    const input = screen.getByRole('textbox');
+    expect(input).toHaveValue('');
+    expect(rpc).toHaveBeenCalledTimes(1);
+    const nextCode = 'b'.repeat(22);
+    fireEvent.change(input, { target: { value: nextCode } });
+    fireEvent.click(screen.getByRole('button', { name: '恢复到这台设备' }));
+    await screen.findByText('进入成功');
+    expect(rpc).toHaveBeenCalledTimes(2);
+    expect(rpc).toHaveBeenLastCalledWith('redeem_identity_recovery_code', {
+      recovery_code: nextCode,
     });
   });
 

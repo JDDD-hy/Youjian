@@ -138,7 +138,7 @@ for (const scenario of [
       await expect(page.getByRole('textbox')).toHaveValue('');
       await expect(
         page.getByRole('button', { name: '恢复到这台设备' }),
-      ).toBeEnabled();
+      ).toBeEnabled({ timeout: 15000 });
     } else if (scenario === 'invalid-code') {
       await expect(page.getByText('恢复码无效，请检查后重试。')).toBeVisible();
       await expect(page.getByText('身份恢复成功，正在进入友间。')).toHaveCount(

@@ -17,6 +17,7 @@ export function IdentityTransferPage() {
   const online = useOnlineStatus();
   const captchaRequired = Boolean(import.meta.env.VITE_TURNSTILE_SITE_KEY);
   const [captchaToken, setCaptchaToken] = useState<string>();
+  const [captchaAttempt, setCaptchaAttempt] = useState(0);
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
@@ -79,6 +80,7 @@ export function IdentityTransferPage() {
                   setRecovered(false);
                   setCode('');
                   setCaptchaToken(undefined);
+                  setCaptchaAttempt((attempt) => attempt + 1);
                   setError(
                     '身份码已兑换，但会话已失效。请使用新的身份码或恢复码。',
                   );
@@ -114,7 +116,9 @@ export function IdentityTransferPage() {
               placeholder="32 位一次性身份码"
             />
           </label>
-          {!recovered && <TurnstileField onToken={setCaptchaToken} />}
+          {!recovered && (
+            <TurnstileField key={captchaAttempt} onToken={setCaptchaToken} />
+          )}
           {recovered && pending && (
             <p role="status">身份恢复成功，正在进入友间。</p>
           )}
