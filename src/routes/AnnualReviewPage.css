@@ -1,0 +1,1368 @@
+.annual-review {
+  min-height: 100dvh;
+  background: #08090b;
+  color: #eee9df;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  transition: background 1.2s;
+}
+.annual-review::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 28% 48%, #edb4541c, transparent 55%);
+  opacity: 0;
+  transition: opacity 1.4s;
+  pointer-events: none;
+}
+.annual-review--lit {
+  background: #111113;
+}
+.annual-review--lit::before {
+  opacity: 1;
+}
+.annual-review__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 5vw;
+  color: #9a968e;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.annual-review__header a {
+  text-decoration: none;
+  color: #e4dfd4;
+  font-size: 22px;
+}
+.annual-review__header a span {
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-left: 20px;
+  color: #8b8882;
+}
+.annual-review__scene {
+  position: relative;
+  max-width: 1150px;
+  min-height: calc(100dvh - 160px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 45px 40px 75px;
+  gap: 70px;
+}
+.annual-review__intro {
+  grid-column: 2;
+  grid-row: 1;
+  transition:
+    opacity 0.4s,
+    transform 0.6s;
+}
+.annual-review__intro[aria-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-18px);
+  visibility: hidden;
+}
+.annual-review__eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #b8a17c;
+  margin: 0 0 28px;
+}
+.annual-review__intro h1 {
+  font-family: Georgia, 'Songti SC', SimSun, serif;
+  font-size: clamp(30px, 3.8vw, 49px);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 4px;
+}
+.annual-review__intro > p:last-child {
+  font-size: 12px;
+  color: #a09a8f;
+  margin-top: 26px;
+  line-height: 2;
+}
+.annual-review__lamp {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  width: 340px;
+  height: 440px;
+  margin: auto;
+}
+.annual-review__shade {
+  position: absolute;
+  z-index: 4;
+  left: 65px;
+  top: 48px;
+  width: 210px;
+  height: 92px;
+  border-radius: 110px 110px 22px 22px;
+  background: linear-gradient(
+    115deg,
+    #26272a 2%,
+    #343538 32%,
+    #1a1b1d 70%,
+    #101113
+  );
+  box-shadow:
+    inset 0 2px 2px #ffffff1c,
+    0 16px 24px #0008;
+  border-bottom: 5px solid #3d3b35;
+  transition:
+    border-color 0.5s,
+    box-shadow 0.5s;
+}
+.annual-review--lit .annual-review__shade {
+  border-color: #ffdf98;
+  box-shadow:
+    inset 0 2px 2px #ffffff18,
+    0 6px 18px #ffdc7950;
+}
+.annual-review__stem {
+  position: absolute;
+  left: 165px;
+  top: 138px;
+  width: 10px;
+  height: 212px;
+  z-index: 2;
+  background: linear-gradient(90deg, #161719, #4c4c4b 45%, #151618);
+}
+.annual-review__base {
+  position: absolute;
+  top: 343px;
+  left: 100px;
+  width: 140px;
+  height: 24px;
+  border-radius: 50% 50% 35% 35%;
+  z-index: 3;
+  background: linear-gradient(#363638, #17181a 60%);
+  box-shadow:
+    0 10px 12px #000b,
+    inset 0 1px #ffffff16;
+}
+.annual-review__halo {
+  position: absolute;
+  width: 700px;
+  height: 650px;
+  top: -140px;
+  left: -180px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffdb801d, transparent 65%);
+  opacity: 0;
+  transition: opacity 1s;
+  pointer-events: none;
+}
+.annual-review__beam {
+  position: absolute;
+  top: 136px;
+  left: -20px;
+  width: 380px;
+  height: 235px;
+  clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
+  background: linear-gradient(#ffe4a645, #ffe1a408);
+  filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.8s;
+  pointer-events: none;
+}
+.annual-review__desk {
+  position: absolute;
+  left: -90px;
+  top: 335px;
+  width: 520px;
+  height: 75px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #f7d59330, transparent 68%);
+  opacity: 0;
+  transform: scaleY(0.65);
+  transition: opacity 0.8s;
+}
+.annual-review--lit .annual-review__halo,
+.annual-review--lit .annual-review__beam,
+.annual-review--lit .annual-review__desk {
+  opacity: 1;
+}
+.annual-review__cord {
+  position: absolute;
+  left: 212px;
+  top: 138px;
+  overflow: visible;
+  z-index: 3;
+  pointer-events: none;
+}
+.annual-review__cord path {
+  stroke: #b6aa8b;
+  stroke-width: 1.5;
+  fill: none;
+}
+.annual-review__handle {
+  position: absolute;
+  left: 223px;
+  top: 215px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  z-index: 5;
+}
+.annual-review__handle span {
+  display: block;
+  width: 10px;
+  height: 26px;
+  margin: auto;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #7c6b49, #d6c393 45%, #786646);
+  box-shadow: 0 2px 5px #0008;
+}
+.annual-review__handle:active {
+  cursor: grabbing;
+}
+.annual-review__handle:focus-visible,
+.annual-review__replay:focus-visible {
+  outline: 2px solid #ffe2a4;
+  outline-offset: 5px;
+}
+.annual-review__hint {
+  position: absolute;
+  top: 407px;
+  width: 100%;
+  font-size: 11px;
+  text-align: center;
+  letter-spacing: 3px;
+  color: #aaa08b;
+}
+.annual-review__memories {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  padding: 40px 32px 30px;
+  border: 1px solid #ffffff12;
+  border-radius: 20px;
+  background: linear-gradient(130deg, #ffffff08, #ffffff02);
+  box-shadow: 0 25px 70px #0004;
+  backdrop-filter: blur(16px);
+  animation: annual-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.annual-review__year {
+  display: block;
+  font:
+    italic 78px/1 Georgia,
+    serif;
+  letter-spacing: -4px;
+  color: #dbbf86;
+  margin-bottom: 24px;
+}
+.annual-review__memories h2 {
+  font:
+    400 clamp(24px, 2.7vw, 34px)/1.7 Georgia,
+    'Songti SC',
+    SimSun,
+    serif;
+  letter-spacing: 2px;
+}
+.annual-review__memories > p:not(.annual-review__eyebrow) {
+  color: #aaa397;
+  font-size: 12px;
+  line-height: 2;
+}
+.annual-review__chapters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  border-top: 1px solid #ffffff12;
+  margin-top: 26px;
+  padding-top: 24px;
+}
+.annual-review__chapters span {
+  color: #b39e78;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+.annual-review__chapters h3 {
+  font-size: 13px;
+  font-weight: 400;
+  margin: 12px 0 8px;
+}
+.annual-review__chapters p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #aaa397;
+  margin: 0;
+}
+.annual-review__notice {
+  margin-top: 24px;
+  font-size: 10px !important;
+}
+.annual-review__replay {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #b6a37a55;
+  padding: 8px 0;
+  color: #cbb78e;
+  font-size: 11px;
+  cursor: pointer;
+}
+.annual-review__footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 20px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #89847b;
+}
+.annual-review__fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.annual-review__fireflies i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe3a6;
+  box-shadow: 0 0 10px 2px #ffda7950;
+  animation: annual-float 9s ease-in-out infinite alternate;
+}
+@keyframes annual-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes annual-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 15px);
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0.1;
+    transform: translate(25px, -40px);
+  }
+}
+@media (max-width: 700px) {
+  .annual-review__header {
+    padding: 24px;
+  }
+  .annual-review__header a span {
+    display: none;
+  }
+  .annual-review__scene {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 10px 24px 30px;
+    min-height: calc(100dvh - 140px);
+  }
+  .annual-review__lamp {
+    grid-column: 1;
+    grid-row: 1;
+    transform: scale(0.82);
+    height: 390px;
+    width: 300px;
+    left: -20px;
+    margin-bottom: -30px;
+  }
+  .annual-review__intro {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: center;
+    padding: 10px 0 35px;
+  }
+  .annual-review__intro h1 {
+    font-size: 30px;
+  }
+  .annual-review__intro .annual-review__eyebrow {
+    margin-bottom: 18px;
+  }
+  .annual-review--lit .annual-review__intro {
+    display: none;
+  }
+  .annual-review__memories {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 28px 24px;
+  }
+  .annual-review__year {
+    font-size: 64px;
+  }
+  .annual-review__chapters {
+    gap: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .annual-review,
+  .annual-review * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.review-story {
+  min-height: 660px;
+  padding: 28px 32px 20px;
+}
+.review-story__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  gap: 12px;
+}
+.review-story__top h2 {
+  font: 400 11px/1.5 inherit;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #c1aa80;
+  outline: none;
+}
+.review-story__top > span {
+  font-size: 9px;
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  padding: 4px 9px;
+  color: #a39b8c;
+}
+.review-story__stage {
+  position: relative;
+  min-height: 450px;
+  --travel: 28px;
+}
+.review-story__stage--back {
+  --travel: -28px;
+}
+.review-story__in {
+  animation: review-page-enter 0.7s both;
+}
+.review-story__out {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: review-page-exit 0.35s both;
+}
+.review-story__in > * {
+  animation: review-item-enter 0.8s both;
+}
+.review-story__in > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+.review-story__in > :nth-child(3) {
+  animation-delay: 0.26s;
+}
+.review-story__in > :nth-child(4) {
+  animation-delay: 0.4s;
+}
+.review-story__in > :nth-child(5) {
+  animation-delay: 0.55s;
+}
+.review-story__in > :nth-child(6) {
+  animation-delay: 0.7s;
+}
+.review-story h3 {
+  font:
+    400 clamp(23px, 2.5vw, 32px)/1.7 Georgia,
+    'Songti SC',
+    SimSun,
+    serif;
+  letter-spacing: 2px;
+  margin: 0 0 22px;
+}
+.review-story__in > p,
+.review-story__out > p {
+  font-size: 12px;
+  color: #b8b0a2;
+  line-height: 2;
+}
+.review-kicker {
+  font-size: 10px !important;
+  color: #b69c70 !important;
+  letter-spacing: 2px;
+  margin: 0 0 18px;
+}
+.review-story .review-whisper {
+  margin-top: 27px;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff10;
+  font-size: 11px;
+  color: #c6ae82;
+}
+.review-first-day {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid #ffffff12;
+  border-bottom: 1px solid #ffffff12;
+  margin: 28px 0 0;
+  padding: 16px 0;
+  color: #cdbb97;
+}
+.review-first-day strong {
+  font:
+    48px Georgia,
+    serif;
+}
+.review-first-day span {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.review-first-day span:last-child {
+  margin-left: auto;
+  letter-spacing: 0;
+}
+.review-number {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  color: #dcc38d;
+  margin: 20px 0;
+}
+.review-number strong {
+  font:
+    italic 90px/1 Georgia,
+    serif;
+  letter-spacing: -4px;
+}
+.review-number > span {
+  font-size: 12px;
+  color: #b5ab96;
+}
+.review-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.review-pair p {
+  font-size: 10px;
+  color: #b8b0a2;
+}
+.review-pair b {
+  display: block;
+  color: #e1d7c3;
+  font:
+    32px Georgia,
+    serif;
+  margin-bottom: 9px;
+}
+.review-categories > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  margin: 14px 0;
+}
+.review-categories > div > div {
+  flex: 1;
+  height: 4px;
+  background: #ffffff0a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.review-categories i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #94774b, #e0c893);
+  transform-origin: left;
+  animation: review-grow 1s 0.5s both;
+}
+.review-categories small {
+  width: 52px;
+  text-align: right;
+  color: #bfb29a;
+}
+.review-months {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  height: 165px;
+  padding: 15px 0;
+  margin: 24px 0;
+  border-bottom: 1px solid #ffffff12;
+}
+.review-months > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  color: #9e9585;
+  font-size: 9px;
+}
+.review-months i {
+  display: block;
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: #76654a;
+  animation: review-grow 1s 0.4s both;
+  transform-origin: bottom;
+}
+.review-months .is-peak {
+  color: #ffe3a4;
+}
+.review-months .is-peak i {
+  background: linear-gradient(#f5d896, #9d7b42);
+  box-shadow: 0 0 20px #d3a65128;
+}
+.review-detail {
+  line-height: 2;
+}
+.review-detail b {
+  font-weight: 400;
+  font-size: 20px;
+  color: #d9c49c;
+}
+.review-detail small {
+  font-size: 10px;
+  color: #a39b8e;
+}
+.review-timeline {
+  list-style: none;
+  padding: 0 0 0 16px;
+  border-left: 1px solid #b49a6855;
+  margin: 24px 0;
+}
+.review-timeline li {
+  position: relative;
+  margin: 0 0 24px;
+  animation: review-item-enter 0.8s 0.4s both;
+}
+.review-timeline li:nth-child(2) {
+  animation-delay: 0.65s;
+}
+.review-timeline li:nth-child(3) {
+  animation-delay: 0.9s;
+}
+.review-timeline li::before {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #d8ba7e;
+  border-radius: 50%;
+  left: -19px;
+  top: 5px;
+  box-shadow: 0 0 10px #e0bd6955;
+}
+.review-timeline time {
+  font-size: 9px;
+  color: #b69b70;
+}
+.review-timeline p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 6px 0;
+  color: #c6bdab;
+}
+.review-timeline b {
+  font-weight: 400;
+  color: #eee0c3;
+  margin: 0 3px;
+}
+.review-timeline span,
+.review-timeline blockquote {
+  font-size: 10px;
+  color: #a49a88;
+  margin: 0;
+}
+.review-postcard {
+  margin: 25px 0;
+  border: 1px solid #d1b57938;
+  background:
+    radial-gradient(ellipse at bottom, #d6ac5313, transparent), #ffffff03;
+  padding: 22px;
+  text-align: center;
+  border-radius: 4px;
+}
+.review-postcard > span {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #c4ac7e;
+}
+.review-postcard p {
+  font:
+    16px/2 Georgia,
+    'Songti SC',
+    SimSun,
+    serif;
+  margin: 22px 0;
+  color: #dcd0b8;
+}
+.review-postcard small {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #bca77d;
+}
+.review-tiny-lamps {
+  display: flex;
+  justify-content: center;
+  gap: 27px;
+  height: 50px;
+  padding: 8px;
+}
+.review-tiny-lamps i {
+  position: relative;
+  width: 24px;
+  height: 12px;
+  border-radius: 14px 14px 2px 2px;
+  border-bottom: 2px solid #f0d290;
+  background: #6c665a;
+  box-shadow: 0 10px 15px #ffcf6a30;
+}
+.review-tiny-lamps i::after {
+  content: '';
+  position: absolute;
+  height: 19px;
+  width: 2px;
+  background: #aaa087;
+  top: 12px;
+  left: 11px;
+}
+.review-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff12;
+  padding-top: 18px;
+  margin-top: 18px;
+}
+.review-navigation button {
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  color: #e0c58c;
+  cursor: pointer;
+}
+.review-navigation button:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+.review-navigation > div {
+  display: flex;
+}
+.review-navigation > div button {
+  border: 0;
+  width: 27px;
+}
+.review-navigation > div span {
+  display: block;
+  margin: auto;
+  width: 5px;
+  height: 5px;
+  background: #716a5c;
+  border-radius: 50%;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.review-navigation button[aria-current] span {
+  background: #f0d290;
+  box-shadow: 0 0 12px #f0d29060;
+}
+.review-navigation button:focus-visible {
+  outline: 2px solid #ddc18b;
+  outline-offset: 3px;
+}
+.review-story .review-page-label {
+  text-align: center;
+  font-size: 9px;
+  color: #9f9481;
+  margin: 12px 0;
+}
+.review-story .annual-review__notice {
+  font-size: 9px !important;
+  text-align: center;
+  color: #978d7c;
+  margin: 14px 0 0;
+}
+@keyframes review-page-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--travel));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes review-page-exit {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--travel) * -1));
+  }
+}
+@keyframes review-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes review-grow {
+  from {
+    scale: 0.1;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@media (max-width: 700px) {
+  .review-story {
+    padding: 25px 22px 18px;
+    min-height: 640px;
+  }
+  .review-story__stage {
+    min-height: 450px;
+  }
+  .review-months {
+    gap: 5px;
+  }
+  .review-number strong {
+    font-size: 76px;
+  }
+  .review-first-day {
+    gap: 10px;
+  }
+  .review-first-day span:last-child {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-story * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .review-story__out {
+    display: none;
+  }
+}
+
+.review-earned-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid #ffffff12;
+}
+.review-earned-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  color: #e4c58c;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e9c47315, transparent);
+  border: 1px solid #d7b66e35;
+  box-shadow: 0 0 24px #d2a55b0a;
+}
+.review-earned-card strong {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #dfc89b;
+}
+.review-earned-card p {
+  font-size: 10px;
+  line-height: 1.9;
+  color: #b4aa98;
+  margin: 8px 0 0;
+}
+.review-earned-list > .review-earned-card {
+  animation: review-item-enter 0.8s 0.3s both;
+}
+.review-earned-list > .review-earned-card:nth-child(2) {
+  animation-delay: 0.55s;
+}
+.review-earned-list > .review-earned-card:nth-child(3) {
+  animation-delay: 0.8s;
+}
+.review-goal-days {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 0;
+  gap: 8px;
+}
+.review-goal-days > span {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d8b87355;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 30px;
+  color: #ddc18a;
+  font-size: 12px;
+  background: #d8b87308;
+}
+.review-goal-days small {
+  display: block;
+  font-size: 9px;
+  color: #b0a286;
+  line-height: 22px;
+}
+.review-participant-note {
+  color: #b9ac93;
+  font-size: 10px;
+  line-height: 1.9;
+  margin: 8px 0 16px;
+}
+.review-earned-list > div {
+  animation: review-item-enter 0.8s 0.3s both;
+}
+.review-earned-list > div:nth-child(2) {
+  animation-delay: 0.55s;
+}
+.review-earned-list > div:nth-child(3) {
+  animation-delay: 0.8s;
+}
+.review-categories small {
+  width: 85px;
+}
+/* Keep the lamp in viewport coordinates so lighting it moves it smoothly aside. */
+.annual-review__lamp {
+  position: fixed;
+  left: calc(50vw - 170px);
+  top: calc(50dvh - 220px);
+  margin: 0;
+  transform: translateX(-285px);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s;
+}
+.annual-review--lit .annual-review__scene {
+  max-width: none;
+  display: flex;
+  justify-content: center;
+  padding: 40px 112px 60px;
+}
+.annual-review--lit .annual-review__intro {
+  display: none;
+}
+.annual-review--lit .annual-review__lamp {
+  transform: translateX(calc(-50vw + 112px)) scale(0.42);
+  opacity: 0.65;
+}
+.annual-review--lit .annual-review__handle {
+  scale: 2.4;
+}
+.annual-review--lit .annual-review__hint {
+  visibility: hidden;
+}
+.annual-review--lit::before {
+  background: radial-gradient(ellipse at center, #edb45412, transparent 65%);
+}
+.annual-review--lit .review-story {
+  flex: 0 1 820px;
+  width: 100%;
+  min-width: 0;
+  padding: 38px 64px 26px;
+  min-height: 730px;
+  animation-delay: 0.22s;
+}
+.annual-review--lit .review-story h3 {
+  font-size: clamp(30px, 3.2vw, 44px);
+}
+.annual-review--lit .review-story__in > p,
+.annual-review--lit .review-story__out > p {
+  font-size: 15px;
+}
+.annual-review--lit .review-number strong {
+  font-size: 112px;
+}
+.annual-review--lit .review-story__stage {
+  min-height: 480px;
+}
+.annual-review--lit .review-earned-card strong {
+  font-size: 18px;
+}
+.annual-review--lit .review-earned-card p {
+  font-size: 12px;
+}
+.annual-review--lit .review-timeline p {
+  font-size: 14px;
+}
+.annual-review--lit .review-months {
+  height: 190px;
+}
+.review-navigation {
+  justify-content: center;
+}
+.review-edge-navigation {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.review-edge-navigation > button {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 56px;
+  min-height: 78px;
+  border: 1px solid #e5c89035;
+  border-radius: 32px;
+  background: #171615e8;
+  color: #e2c791;
+  font-size: 25px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+.review-edge-navigation > button:first-child {
+  left: max(16px, env(safe-area-inset-left));
+}
+.review-edge-navigation > button:last-child {
+  right: max(16px, env(safe-area-inset-right));
+}
+.review-edge-navigation span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+.review-edge-navigation > button:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+.review-edge-navigation > button:hover:not(:disabled) {
+  background: #403625;
+}
+.review-edge-navigation > button:focus-visible {
+  outline: 2px solid #f0d290;
+  outline-offset: 5px;
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .annual-review__lamp {
+    transform: translateX(-220px) scale(0.85);
+  }
+  .annual-review--lit .annual-review__lamp {
+    transform: translateX(calc(-50vw + 62px)) scale(0.25);
+  }
+  .annual-review--lit .annual-review__handle {
+    scale: 4;
+  }
+  .annual-review--lit .annual-review__scene {
+    padding-left: 85px;
+    padding-right: 85px;
+  }
+}
+@media (max-width: 700px) {
+  .annual-review__scene {
+    grid-template-rows: 370px auto;
+  }
+  .annual-review__lamp {
+    width: 340px;
+    height: 440px;
+    top: 80px;
+    transform: scale(0.82);
+  }
+  .annual-review--lit .annual-review__lamp {
+    top: 0;
+    transform: translateX(calc(-50vw + 32px)) scale(0.16);
+    opacity: 0.45;
+  }
+  .annual-review--lit .annual-review__handle {
+    scale: 6.25;
+  }
+  .annual-review--lit .annual-review__scene {
+    padding: 70px 54px 24px;
+    min-height: calc(100dvh - 140px);
+  }
+  .annual-review--lit .review-story {
+    padding: 25px 20px 20px;
+    min-height: 640px;
+    border-radius: 16px;
+  }
+  .annual-review--lit .review-story h3 {
+    font-size: 27px;
+    letter-spacing: 1px;
+  }
+  .annual-review--lit .review-number strong {
+    font-size: 76px;
+  }
+  .annual-review--lit .review-story__in > p,
+  .annual-review--lit .review-story__out > p {
+    font-size: 12px;
+  }
+  .annual-review--lit .review-earned-card {
+    gap: 12px;
+  }
+  .annual-review--lit .review-earned-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .annual-review--lit .review-earned-card strong {
+    font-size: 14px;
+  }
+  .annual-review--lit .review-earned-card p {
+    font-size: 10px;
+  }
+  .annual-review--lit .review-story__stage {
+    min-height: 450px;
+  }
+  .review-edge-navigation > button {
+    width: 44px;
+    min-height: 64px;
+    font-size: 20px;
+  }
+  .review-edge-navigation > button:first-child {
+    left: max(4px, env(safe-area-inset-left));
+  }
+  .review-edge-navigation > button:last-child {
+    right: max(4px, env(safe-area-inset-right));
+  }
+  .review-edge-navigation span {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+}
+.annual-review {
+  background:
+    radial-gradient(ellipse at 27% 53%, #53657066, transparent 34%),
+    linear-gradient(170deg, #070e1c 5%, #172e46 60%, #955f50 113%);
+}
+.annual-review:after {
+  content: '';
+  position: fixed;
+  inset: auto 0 0;
+  height: 32vh;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(165deg, #172e43, #080f1c);
+  clip-path: polygon(
+    0 26%,
+    8% 37%,
+    17% 27%,
+    29% 56%,
+    33% 48%,
+    42% 65%,
+    55% 52%,
+    60% 56%,
+    74% 29%,
+    81% 37%,
+    94% 5%,
+    100% 14%,
+    100% 100%,
+    0 100%
+  );
+}
+.annual-review:before,
+.annual-review--lit:before {
+  opacity: 0.72;
+  background:
+    radial-gradient(circle at 21% 28%, #fff5d7 0.8px, transparent 1.3px) 0
+      0/169px 211px,
+    radial-gradient(circle at 65% 32%, #ffd294 0.5px, transparent 1.5px) 0
+      0/293px 157px,
+    radial-gradient(
+      circle at 80% 16%,
+      #fff1c8 2px,
+      #ffda8880 3px,
+      transparent 14px
+    );
+}
+.annual-review--lit {
+  background:
+    radial-gradient(ellipse at 4% 43%, #aa78474a, transparent 38%),
+    linear-gradient(#081525, #192d41 78%, #705848);
+}
+.annual-review__header,
+.annual-review__header a span,
+.annual-review__intro > p:last-child,
+.annual-review__hint,
+.annual-review__footer {
+  color: #ced6dc;
+}
+.annual-review__intro h1,
+.review-story h3 {
+  color: #fff3db;
+  text-wrap: balance;
+  font-family: Georgia, 'Songti SC', SimSun, serif;
+}
+.annual-review__eyebrow,
+.review-story .review-kicker {
+  color: #f5ce90;
+}
+.annual-review--lit .annual-review__lamp {
+  transform: translate(calc(-50vw + 90px), -26vh) scale(0.31);
+}
+.annual-review--lit .review-story {
+  background: linear-gradient(140deg, #172a3dc9, #0d192ad9);
+  border: 1px solid #ffe2aa30;
+  box-shadow:
+    0 20px 85px #050b193d,
+    inset 0 1px #fff1;
+  border-radius: 6px;
+  min-height: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.annual-review--lit .review-story__stage {
+  min-height: clamp(345px, 49vh, 540px);
+  display: grid;
+  align-items: center;
+}
+.review-story__top {
+  border-bottom: 1px solid #ffdfaa30;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+.review-story__top > span,
+.review-story .annual-review__notice,
+.review-story .review-page-label {
+  color: #bac6ce;
+}
+.review-story__in {
+  min-width: 0;
+}
+.review-earned-card {
+  text-align: left;
+}
+.folio-date {
+  font:
+    italic clamp(60px, 8vw, 116px)/1.2 Georgia,
+    serif;
+  color: #ffdc9c;
+  margin: 24px auto;
+  text-shadow: 0 0 42px #f4bc5538;
+}
+.folio-date small {
+  font: 400 18px serif;
+}
+.folio-months {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 3%;
+  margin: 24px auto;
+  color: #dac6a8;
+}
+.folio-months i {
+  display: block;
+  width: clamp(6px, 1vw, 15px);
+  border-radius: 8px;
+  background: linear-gradient(#ffe8b5, #b1814b);
+  margin: 0 auto 6px;
+  transform-origin: bottom;
+  animation: folio-rise 0.9s both;
+}
+@keyframes folio-rise {
+  from {
+    transform: scaleY(0.01);
+  }
+}
+.folio-days {
+  display: grid;
+  grid-template-columns: repeat(31, 1fr);
+  gap: 5px;
+  margin: 26px auto;
+  max-width: 400px;
+}
+.folio-days i {
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #ffffff1a;
+}
+.folio-days .lit {
+  background: #ffdf9c;
+  box-shadow: 0 0 8px #ffc87680;
+}
+@media (max-width: 760px) {
+  .annual-review--lit .annual-review__lamp {
+    transform: translate(calc(-50vw + 28px), -195px) scale(0.14);
+  }
+  .annual-review--lit .annual-review__scene {
+    padding: 24px 40px;
+  }
+  .annual-review--lit .review-story {
+    padding: 18px 12px;
+  }
+  .folio-date {
+    font-size: clamp(36px, 11vw, 62px);
+  }
+  .folio-days {
+    gap: 2px;
+  }
+  .review-edge-navigation > button {
+    width: 36px;
+  }
+  .annual-review__header {
+    letter-spacing: 1px;
+  }
+}
+.annual-review--lit .annual-review__footer {
+  display: none;
+}
+.annual-review--lit .annual-review__header {
+  padding-block: 14px;
+}
+.annual-review--lit .annual-review__scene {
+  padding-block: 8px;
+  min-height: calc(100dvh - 66px);
+}
+.annual-review--lit .review-story {
+  padding-block: 16px;
+}
+.review-story .review-page-label,
+.review-story .annual-review__notice,
+.review-navigation {
+  margin-block: 6px;
+}
+.review-story .review-story__in > p,
+.review-story .review-story__out > p {
+  margin-block: 10px;
+}
+.review-story h3,
+.folio-date,
+.folio-months {
+  margin-block: 12px;
+}
+@media (min-width: 761px) {
+  .folio-date {
+    font-size: clamp(54px, 10vh, 104px);
+  }
+  .annual-review--lit .review-story__stage {
+    min-height: clamp(320px, 54vh, 600px);
+  }
+}
+@media (max-width: 760px) {
+  .review-edge-navigation > button span {
+    display: none;
+  }
+  .review-edge-navigation > button {
+    padding: 0;
+  }
+  .annual-review--lit .annual-review__lamp {
+    transform: translate(calc(-50vw + 22px), -150px) scale(0.11);
+  }
+}

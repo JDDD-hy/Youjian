@@ -804,6 +804,9 @@ export function HomePage() {
           <p className="eyebrow">{data.space.active_member_count} 人的友间</p>
           <h1>{data.space.name}</h1>
         </div>
+        <Link className="yearbook-link" to="annual-review">
+          ✦ 2026 年度回顾
+        </Link>
       </header>
       <Presence>
         {connectionCopy[connection] && (
