@@ -1366,3 +1366,158 @@
     transform: translate(calc(-50vw + 22px), -150px) scale(0.11);
   }
 }
+.orbit-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.annual-review,
+.annual-review.annual-review--lit {
+  background:
+    radial-gradient(ellipse at 12% 90%, #162e6180, transparent 52%),
+    radial-gradient(ellipse at 94% 7%, #47298c80, transparent 47%), #040716;
+}
+.annual-review:after {
+  display: none;
+}
+.annual-review:before,
+.annual-review--lit:before {
+  background: radial-gradient(ellipse at center, #070c22 12%, transparent 62%);
+  z-index: -1;
+}
+.annual-review__intro h1 {
+  font: 600 clamp(32px, 3vw, 54px)/1.2 system-ui;
+  letter-spacing: 0.14em;
+  color: white;
+  margin: 0;
+}
+.annual-review__intro em,
+.folio-date {
+  font-family: Georgia, serif;
+  background: linear-gradient(165deg, #fff 23%, #ffe4a8 52%, #ffa97b 86%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 26px #ffae493d);
+  text-shadow: none;
+}
+.annual-review__intro em {
+  display: inline-block;
+  font-size: clamp(92px, 12vw, 172px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  padding-right: 0.12em;
+}
+.annual-review__shade {
+  background: linear-gradient(
+    115deg,
+    #89aeec,
+    #364473 16%,
+    #151f43 46%,
+    #101127 79%,
+    #5e4d91
+  );
+  box-shadow:
+    inset 0 2px 3px #defaffaa,
+    0 6px 38px #548fff55;
+  border-bottom-color: #b9daff;
+}
+.annual-review__handle span {
+  background: #ffde9e;
+  box-shadow:
+    0 0 10px #ffbf74,
+    0 0 28px #ffa347;
+}
+.annual-review__halo {
+  background: radial-gradient(ellipse, #ffdf94aa, transparent 62%);
+}
+.annual-review:not(.annual-review--lit) .annual-review__halo,
+.annual-review:not(.annual-review--lit) .annual-review__beam {
+  transition: opacity 0.1s;
+}
+.annual-review--lit .review-story {
+  background: radial-gradient(
+    ellipse,
+    #060a1ffa 28%,
+    #060b21bd 56%,
+    transparent 75%
+  );
+  box-shadow: none;
+  border: 0;
+  backdrop-filter: none;
+}
+.review-story__top {
+  border: none;
+}
+.review-story__top h2,
+.review-story__top > span {
+  color: #c6ebff;
+  background: #080e24bc;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+.review-story__in {
+  animation: orbit-arrive 0.8s both;
+}
+@keyframes orbit-arrive {
+  from {
+    transform: perspective(850px) translateZ(-180px) rotateY(12deg);
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+.folio-months i {
+  background: linear-gradient(#fff9da, #ffa45a 15%, #b476ff 60%, #4973df33);
+  box-shadow: 0 -4px 16px #cf96ff66;
+}
+.folio-days .lit {
+  animation: star-ignite 0.55s both;
+}
+@keyframes star-ignite {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  55% {
+    transform: scale(1.7);
+    background: white;
+    box-shadow: 0 0 18px #76efff;
+  }
+}
+.review-earned-icon {
+  filter: drop-shadow(0 0 12px #f8b94f70);
+  animation: orbit-arrive 1s both;
+}
+.review-edge-navigation > button {
+  background: #0b1537bf;
+  border-color: #94cfff52;
+  color: #bbebff;
+  box-shadow: 0 0 24px #599dff24;
+}
+@media (max-width: 700px) {
+  .annual-review__intro {
+    text-align: center;
+  }
+  .annual-review__intro em {
+    font-size: 82px;
+  }
+  .annual-review__intro h1 {
+    font-size: 26px;
+  }
+  .annual-review__intro > p:last-child {
+    margin-top: 8px;
+  }
+  .annual-review__eyebrow {
+    margin-bottom: 12px;
+  }
+  .annual-review--lit .review-story {
+    background: radial-gradient(
+      ellipse,
+      #060b20fa 28%,
+      #060b21cc 60%,
+      transparent 76%
+    );
+  }
+}

@@ -1,3 +1,4 @@
+import { OrbitSky } from './OrbitSky';
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { AnnualReviewStory } from './AnnualReviewStory';
@@ -116,6 +117,7 @@ function Review({ spaceId }: { spaceId?: string }) {
 
   return (
     <main className={`annual-review${lit ? ' annual-review--lit' : ''}`}>
+      <OrbitSky lit={lit} />
       <link rel="stylesheet" href={annualReviewStyles} />
       <header className="annual-review__header">
         <a
@@ -135,11 +137,11 @@ function Review({ spaceId }: { spaceId?: string }) {
       </header>
       <div className="annual-review__scene">
         <div className="annual-review__intro" aria-hidden={lit}>
-          <p className="annual-review__eyebrow">2026 / 友间手记</p>
+          <p className="annual-review__eyebrow">友间 · 年度星轨</p>
           <h1>
-            夜深了，
+            点亮你的
             <br />
-            还有一盏灯。
+            <em>2026</em>
           </h1>
           <p>拉一下灯绳，看看这一年，时间去了哪里。</p>
         </div>
@@ -147,8 +149,14 @@ function Review({ spaceId }: { spaceId?: string }) {
           className="annual-review__lamp"
           aria-label={lit ? '台灯已点亮' : '台灯尚未点亮'}
         >
-          <div className="annual-review__halo" />
-          <div className="annual-review__beam" />
+          <div
+            className="annual-review__halo"
+            style={{ opacity: lit ? 1 : 0.18 + Math.min(1, pull / 35) * 0.82 }}
+          />
+          <div
+            className="annual-review__beam"
+            style={{ opacity: lit ? 1 : Math.min(1, pull / 35) }}
+          />
           <div className="annual-review__desk" />
           <div className="annual-review__shade" />
           <div className="annual-review__stem" />

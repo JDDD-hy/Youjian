@@ -105,7 +105,12 @@ function pages(y: Year, replay: () => void) {
           <div className="folio-months">
             {y.months.map((v, i) => (
               <div key={i} title={formatDuration(v)}>
-                <i style={{ height: Math.max(1, (v / peak) * 100) }} />
+                <i
+                  style={{
+                    animationDelay: 0.32 + i * 0.045 + 's',
+                    height: Math.max(1, (v / peak) * 100),
+                  }}
+                />
                 <small>{i + 1}</small>
               </div>
             ))}
@@ -128,6 +133,7 @@ function pages(y: Year, replay: () => void) {
             {Array.from({ length: 365 }, (_, i) => (
               <i
                 key={i}
+                style={{ animationDelay: 0.25 + i * 0.003 + 's' }}
                 className={dates.has(Date.UTC(2026, 0, i + 1)) ? 'lit' : ''}
               />
             ))}
