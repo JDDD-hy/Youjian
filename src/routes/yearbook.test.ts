@@ -22,12 +22,19 @@ function fixture(cross = false, empty = false) {
       items:
         empty || name === 'list_personal_achievements'
           ? []
-          : ['other', 'self'].map((member_id) => ({
+          : ['other', 'self', 'early'].map((member_id) => ({
               achievement_id: member_id,
               achievement_type: member_id,
-              earned_at: '2026-01-02T00:00:00Z',
+              earned_at:
+                member_id === 'early'
+                  ? '2026-06-30T15:59:59Z'
+                  : '2026-06-30T16:00:00Z',
               participants: [
-                { member_id, display_name: '成员', participation_days: 1 },
+                {
+                  member_id: member_id === 'early' ? 'self' : member_id,
+                  display_name: '成员',
+                  participation_days: 1,
+                },
               ],
             })),
     };
@@ -39,7 +46,7 @@ function fixture(cross = false, empty = false) {
       credited_focus_seconds: 0,
     };
     return Promise.resolve({
-      serverNow: '2026-02-01T00:00:00Z',
+      serverNow: '2026-08-01T00:00:00Z',
       requestId: 'test',
       data:
         name === 'get_home_snapshot'
@@ -51,9 +58,15 @@ function fixture(cross = false, empty = false) {
   });
 }
 it('excludes shared achievements without this member', async () => {
+  mock.mockClear();
   fixture();
   const result = await loadYear('s');
   expect(result.shared.map((a) => a.achievement_id)).toEqual(['self']);
+  expect(
+    mock.mock.calls
+      .filter(([name]) => name === 'get_stats_summary')
+      .map(([, args]) => args?.anchor_local_date),
+  ).toEqual(['2026-07-01', '2026-08-01']);
   expect(result.months).toEqual([0, 0]);
 });
 it('rejects a response for a different space', async () => {

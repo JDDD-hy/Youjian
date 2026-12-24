@@ -22,14 +22,14 @@ function Review({ spaceId }: { spaceId?: string }) {
       new URLSearchParams(location.search).get('source') !== 'book'
     )
       return;
-    const days = Array.from({ length: 365 }, (_, i) => ({
-      local_date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
+    const days = Array.from({ length: 184 }, (_, i) => ({
+      local_date: new Date(Date.UTC(2026, 6, i + 1)).toISOString().slice(0, 10),
       credited_focus_seconds: 600 * ((i % 31) + 1),
       checkin_completed: i % 31 >= 5,
-    })).filter((_, i) => i % 7 < 3 && i < 355);
-    const months = Array.from({ length: 12 }, (_, i) =>
+    })).filter((_, i) => i % 7 < 3 && i < 176);
+    const months = Array.from({ length: 6 }, (_, i) =>
       days
-        .filter((d) => Number(d.local_date.slice(5, 7)) === i + 1)
+        .filter((d) => Number(d.local_date.slice(5, 7)) === i + 7)
         .reduce((v, d) => v + d.credited_focus_seconds, 0),
     );
     return {
@@ -42,7 +42,7 @@ function Review({ spaceId }: { spaceId?: string }) {
           achievement_id: 'sample',
           achievement_type: 'promise_keeper',
           attained_stage: 3,
-          earned_at: '2026-06-07T12:00:00Z',
+          earned_at: '2026-08-07T12:00:00Z',
         },
       ],
       shared: [

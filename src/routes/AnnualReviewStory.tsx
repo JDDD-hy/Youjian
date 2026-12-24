@@ -15,7 +15,7 @@ const simulatedAchievements: Achievement[] = [
     achievement_id: 'demo-personal',
     achievement_type: 'promise_keeper',
     attained_stage: 3,
-    earned_at: '2026-06-07T12:00:00Z',
+    earned_at: '2026-08-07T12:00:00Z',
     metadata: { stage_days: 7 },
   },
   {
@@ -56,9 +56,10 @@ function achievementCard(item: Achievement) {
 }
 
 import type { Year } from './yearbook';
-import { isoDateInTimezone } from '../lib/format';
+import { AchievementJar } from './AchievementJar';
 function pages(y: Year, replay: () => void) {
-  const peak = Math.max(1, ...y.months);
+  const monthly = y.months.slice(-6);
+  const peak = Math.max(1, ...monthly);
   const dates = new Set(y.days.map((d) => Date.parse(d.local_date)));
   const best = y.days.reduce<Year['days'][number] | undefined>(
     (a, b) =>
@@ -73,6 +74,11 @@ function pages(y: Year, replay: () => void) {
           <p className="review-kicker">
             {y.space} / {y.name}
           </p>
+          <p className="birth-line">
+            2026 年 7 月 27 日，友间诞生。
+            <br />7 月 30 日，第一个空间亮起了灯。
+          </p>
+
           <h3>{y.days.length ? '还记得这一天吗？' : '从这里翻开新的一页。'}</h3>
           <div className="folio-date">
             {y.days[0]?.local_date.slice(5).replace('-', ' / ') ?? '2026'}
@@ -103,7 +109,7 @@ function pages(y: Year, replay: () => void) {
           </div>
           <p>每个月，时间都留下了刻度。</p>
           <div className="folio-months">
-            {y.months.map((v, i) => (
+            {monthly.map((v, i) => (
               <div key={i} title={formatDuration(v)}>
                 <i
                   style={{
@@ -111,11 +117,11 @@ function pages(y: Year, replay: () => void) {
                     height: Math.max(1, (v / peak) * 100),
                   }}
                 />
-                <small>{i + 1}</small>
+                <small>{i + 7}月</small>
               </div>
             ))}
           </div>
-          <p>{y.months.indexOf(peak) + 1} 月，你在这里留下了最长的专注时间。</p>
+          <p>{monthly.indexOf(peak) + 7} 月，你在这里留下了最长的专注时间。</p>
         </>
       ),
     });
@@ -130,11 +136,11 @@ function pages(y: Year, replay: () => void) {
             ，是今年最长的一天。
           </p>
           <div className="folio-days" aria-hidden>
-            {Array.from({ length: 365 }, (_, i) => (
+            {Array.from({ length: 184 }, (_, i) => (
               <i
                 key={i}
                 style={{ animationDelay: 0.25 + i * 0.003 + 's' }}
-                className={dates.has(Date.UTC(2026, 0, i + 1)) ? 'lit' : ''}
+                className={dates.has(Date.UTC(2026, 6, i + 1)) ? 'lit' : ''}
               />
             ))}
           </div>
@@ -155,25 +161,10 @@ function pages(y: Year, replay: () => void) {
       title: personal ? '个人成就' : '共同成就',
       body: (
         <>
-          <p className="review-kicker">
-            {personal ? '账号 · 个人成就' : y.space + ' · 共同成就'}/
-            最近的解锁记录
-          </p>
           <h3>
             {personal ? '你解锁了' : '你们一起解锁了'} {items.length} 类成就
           </h3>
-          <div className="review-earned-list">
-            {items.slice(0, 3).map((a) => (
-              <div key={a.achievement_id}>
-                {achievementCard(a)}
-                <p className="review-participant-note">
-                  {isoDateInTimezone(y.timezone, new Date(a.earned_at))}
-                  {!personal &&
-                    a.participants?.map((p) => p.display_name).join('、')}
-                </p>
-              </div>
-            ))}
-          </div>
+          <AchievementJar items={items} timezone={y.timezone} />
         </>
       ),
     });
@@ -203,7 +194,7 @@ const demoChapters = [
   '共同成就',
   '尾声 · 留灯',
 ];
-const months = [12, 18, 25, 22, 36, 30, 16, 24, 42, 32, 38, 25];
+const months = [16, 24, 42, 32, 38, 25];
 
 export function AnnualReviewStory({
   onReplay,
@@ -228,7 +219,7 @@ export function AnnualReviewStory({
       month: 'long',
       day: 'numeric',
     }).format(new Date(value));
-  const joined = new Date(data?.joinedAt ?? '2026-01-12T00:00:00Z');
+  const joined = new Date(data?.joinedAt ?? '2026-08-01T00:00:00Z');
   const joinedMonth = new Intl.DateTimeFormat('en-US', {
     timeZone: timezone,
     month: 'short',
@@ -241,8 +232,8 @@ export function AnnualReviewStory({
   }).format(joined);
   const totalSeconds = data?.seconds ?? 320 * 3600;
   const monthValues =
-    data?.months ??
-    months.map((hours, index) => ({ month: index + 1, seconds: hours * 3600 }));
+    data?.months.filter((m) => m.month >= 7) ??
+    months.map((hours, index) => ({ month: index + 7, seconds: hours * 3600 }));
   const peakMonth = monthValues.reduce(
     (best, current) => (current.seconds > best.seconds ? current : best),
     { month: 1, seconds: 0 },
@@ -629,7 +620,7 @@ export function AnnualReviewStory({
       </p>
       <p className="annual-review__notice">
         {year
-          ? '截至 ' + year.end + ' · ' + year.timezone
+          ? '2026-07-01 至 ' + year.end + ' · ' + year.timezone
           : data
             ? `${data.displayName} / ${data.spaceName} · 截至 ${dateLabel(data.asOf)} · ${timezone}。专注按空间统计，个人成就按账号统计；非实时连接。`
             : '人物、日期与数量为模拟数据；功能与成就定义来自现有友间。'}

@@ -28,7 +28,7 @@ export async function loadYear(spaceId: string) {
       assertRouteSpace(spaceId, page.space_id, 'annual_awards');
       for (const a of page.items) {
         const day = date(a.earned_at);
-        if (day < '2026-01-01' || day > end || a.is_unlock === false) continue;
+        if (day < '2026-07-01' || day > end || a.is_unlock === false) continue;
         if (
           !personal &&
           !a.participants?.some((p) => p.member_id === me.member_id)
@@ -63,7 +63,7 @@ export async function loadYear(spaceId: string) {
   const [personal, shared] = await Promise.all([awards(true), awards(false)]);
   const months: StatsSummary[] = [];
   const count = Number(end.slice(5, 7));
-  for (let i = 1; i <= count; i += 3) {
+  for (let i = 7; i <= count; i += 3) {
     months.push(
       ...(await Promise.all(
         Array.from({ length: Math.min(3, count - i + 1) }, (_, j) =>
@@ -74,7 +74,12 @@ export async function loadYear(spaceId: string) {
   }
   const days = months
     .flatMap((m) => m.days)
-    .filter((d) => d.credited_focus_seconds > 0 && d.local_date <= end);
+    .filter(
+      (d) =>
+        d.credited_focus_seconds > 0 &&
+        d.local_date >= '2026-07-01' &&
+        d.local_date <= end,
+    );
   return {
     name: me.display_name,
     space: space.name,

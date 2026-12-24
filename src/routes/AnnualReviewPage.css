@@ -1521,3 +1521,140 @@
     );
   }
 }
+.jar-glass {
+  position: relative;
+  width: min(100%, 290px);
+  aspect-ratio: 280/252;
+  margin: 8px auto;
+  background: radial-gradient(ellipse at 50% 95%, #77d5ff58, transparent 58%);
+}
+.jar-glass:before,
+.jar-glass:after,
+.jar-rim,
+.jar-rim:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.jar-glass:before,
+.jar-glass:after {
+  inset: 16% 7% 4%;
+  border: 1px solid #bbebffb3;
+  border-radius: 26% 26% 17% 17% / 25% 25% 20% 20%;
+}
+.jar-glass:before {
+  background: linear-gradient(
+    110deg,
+    #c1edff35,
+    #84b6ff0a 40%,
+    #5fdbff14 72%,
+    #c197ff33
+  );
+  box-shadow:
+    inset 0 -7px 3px #8adfff52,
+    inset 0 2px 6px #d4efff87,
+    0 16px 35px -10px #448aff66;
+}
+.jar-glass:after {
+  background:
+    linear-gradient(
+      93deg,
+      transparent 4%,
+      #e0faff54 7%,
+      transparent 10% 12%,
+      #d1eaff29 13%,
+      transparent 15% 92%,
+      #e6ffff38 95%,
+      transparent
+    ),
+    radial-gradient(ellipse at 23% 8%, #fff5, transparent 14%);
+  box-shadow:
+    inset 0 -3px 1px #e5ffff85,
+    inset 8px 0 16px #91dfff1f;
+}
+.jar-rim {
+  left: 20%;
+  width: 60%;
+  top: 9%;
+  height: 13%;
+  border-radius: 16% / 30%;
+  background: linear-gradient(90deg, #c0ecff85, transparent 13% 84%, #bcf4ff6b);
+  border: 1px solid #b7eeff9c;
+  box-shadow: inset 0 -4px 5px #89ccff63;
+}
+.jar-rim:after {
+  inset: -13% -4% 52%;
+  border: 2px solid #b6e4ffda;
+  border-radius: 50%;
+  background: #598bd333;
+  box-shadow:
+    0 3px 2px #80c4ffab,
+    0 -1px 5px #dbffff;
+}
+.jar-badges {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.jar-badges button {
+  position: absolute;
+  visibility: hidden;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  color: #ffdf92;
+  background:
+    radial-gradient(circle at 30% 16%, #fff8, transparent 26%),
+    linear-gradient(145deg, #ad723c, #4e2631);
+  box-shadow:
+    inset 0 0 0 3px #130d2d55,
+    inset 0 -5px 7px #090a2477,
+    0 0 9px #ffa43550;
+}
+.jar-badges button:nth-child(3n + 2) {
+  color: #aeffff;
+  background: linear-gradient(145deg, #2985a4, #16285b);
+}
+.jar-badges button:nth-child(3n) {
+  color: #f6cbff;
+  background: linear-gradient(145deg, #a465b5, #391f6b);
+}
+.jar-badges button svg {
+  width: 58%;
+  height: 58%;
+  stroke-width: 1.75;
+}
+.jar-badges button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  outline: 2px solid white;
+  box-shadow: 0 0 18px currentColor;
+  z-index: 1;
+}
+.jar-caption {
+  font-size: 13px;
+  color: #c6e8ff;
+  line-height: 1.65;
+  min-height: 24px;
+}
+.jar-caption strong {
+  color: #ffdc91;
+}
+.jar-repeat {
+  background: transparent;
+  border: 0;
+  color: #ffdc91;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .annual-review--lit .review-story:has(.jar-glass) h3 {
+    font-size: 21px;
+  }
+}
