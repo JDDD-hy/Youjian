@@ -2752,3 +2752,15 @@ a:focus-visible {
     grid-column: 1 / -1;
   }
 }
+.yearbook-link {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 10px 16px;
+  border-radius: 30px;
+  background: linear-gradient(115deg, #182637, #30465b);
+  color: #ffe0a6;
+  font-size: 13px;
+  text-decoration: none;
+  letter-spacing: 1px;
+}

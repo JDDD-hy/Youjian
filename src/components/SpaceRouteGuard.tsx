@@ -1,11 +1,13 @@
+import { Suspense } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, Outlet, useMatch, useParams } from 'react-router-dom';
 import { loadMembership, readCachedMembership } from '../lib/membership';
 import { AppShell } from './AppShell';
 import { ErrorState, PageLoader } from './AsyncState';
 
 export function SpaceRouteGuard() {
   const { spaceId = '' } = useParams();
+  const annual = useMatch('/space/:spaceId/annual-review');
   const membership = useQuery({
     queryKey: ['membership'],
     queryFn: loadMembership,
@@ -84,5 +86,11 @@ export function SpaceRouteGuard() {
         </section>
       </main>
     );
-  return <AppShell />;
+  return annual ? (
+    <Suspense fallback={<PageLoader />}>
+      <Outlet />
+    </Suspense>
+  ) : (
+    <AppShell />
+  );
 }

@@ -31,6 +31,11 @@ const SettingsPage = lazyRoute('settings', () =>
     default: module.SettingsPage,
   })),
 );
+const AnnualReviewPage = lazyRoute('annual-review', () =>
+  import('../routes/AnnualReviewPage').then((module) => ({
+    default: module.AnnualReviewPage,
+  })),
+);
 
 export const router = createBrowserRouter(
   [
@@ -43,6 +48,11 @@ export const router = createBrowserRouter(
       path: '/space/:spaceId',
       element: <SpaceRouteGuard />,
       children: [
+        {
+          path: 'annual-review',
+          element: <AnnualReviewPage />,
+          errorElement: <RouteErrorPage />,
+        },
         {
           index: true,
           element: <HomePage />,
