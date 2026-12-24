@@ -2,7 +2,6 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 import { loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { readFile } from 'node:fs/promises';
 
 export default defineConfig(({ mode }) => {
   const configuredBase = loadEnv(mode, process.cwd(), '').VITE_BASE_PATH ?? '/';
@@ -13,36 +12,6 @@ export default defineConfig(({ mode }) => {
   return {
     base,
     plugins: [
-      {
-        name: 'annual-review-local-snapshot',
-        configureServer(server) {
-          server.middlewares.use('/__local/annual-review', (req, res) => {
-            if (
-              !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(
-                req.socket.remoteAddress ?? '',
-              ) ||
-              req.method !== 'GET'
-            ) {
-              res.statusCode = 403;
-              res.end();
-              return;
-            }
-            res.setHeader('Cache-Control', 'no-store');
-            void readFile(
-              new URL('./.artifacts/annual-review.json', import.meta.url),
-              'utf8',
-            )
-              .then((json) => {
-                res.setHeader('Content-Type', 'application/json');
-                res.end(json);
-              })
-              .catch(() => {
-                res.statusCode = 404;
-                res.end();
-              });
-          });
-        },
-      },
       react(),
       VitePWA({
         registerType: 'prompt',

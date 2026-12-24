@@ -1,11 +1,25 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AnnualReviewPage } from './AnnualReviewPage';
 
+vi.mock('react-router-dom', () => ({ useParams: () => ({ spaceId: 's' }) }));
+vi.mock('./yearbook', () => ({
+  loadYear: vi.fn().mockResolvedValue({
+    name: '测试',
+    space: '测试空间',
+    end: '2026-12-24',
+    timezone: 'Asia/Shanghai',
+    days: [],
+    months: [],
+    personal: [],
+    shared: [],
+    seconds: 0,
+  }),
+}));
 afterEach(cleanup);
 
 describe('annual review opening', () => {
-  it('requires a sufficient pull and ignores cancelled drags', () => {
+  it('requires a sufficient pull and ignores cancelled drags', async () => {
     render(<AnnualReviewPage />);
     const handle = screen.getByRole('button', { name: '点亮年终总结' });
     function pointer(type: string, y: number) {
@@ -35,25 +49,20 @@ describe('annual review opening', () => {
     pointer('pointermove', 60);
     pointer('pointerup', 60);
     expect(
-      screen.getByRole('region', { name: '年度回顾' }),
+      await screen.findByRole('region', { name: '年度回顾' }),
     ).toBeInTheDocument();
   });
-  it('reveals the preview on accessible activation and can replay', () => {
+  it('reveals the preview on accessible activation and can replay', async () => {
     render(<AnnualReviewPage />);
     expect(
       screen.queryByRole('region', { name: '年度回顾' }),
     ).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '点亮年终总结' }));
     expect(
-      screen.getByRole('region', { name: '年度回顾' }),
+      await screen.findByRole('region', { name: '年度回顾' }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        '人物、日期与数量为模拟数据；功能与成就定义来自现有友间。',
-      ),
-    ).toBeInTheDocument();
-    for (let index = 0; index < 6; index++)
-      fireEvent.click(screen.getByRole('button', { name: '下一页' }));
+    expect(screen.getByText(/今年在这个空间还没有计入/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '下一页' }));
     fireEvent.click(screen.getByRole('button', { name: /重新点灯/ }));
     expect(
       screen.queryByRole('region', { name: '年度回顾' }),

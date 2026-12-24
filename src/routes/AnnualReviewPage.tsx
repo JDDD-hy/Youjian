@@ -3,11 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { AnnualReviewStory } from './AnnualReviewStory';
 import annualReviewStyles from './AnnualReviewPage.css?url';
-import {
-  annualReviewDataSchema,
-  type AnnualReviewData,
-} from './annualReviewData';
-
 import { useParams } from 'react-router-dom';
 import { loadYear, type Year } from './yearbook';
 export function AnnualReviewPage() {
@@ -15,65 +10,12 @@ export function AnnualReviewPage() {
   return <Review key={spaceId} spaceId={spaceId} />;
 }
 function Review({ spaceId }: { spaceId?: string }) {
-  const [year, setYear] = useState<Year | undefined>(() => {
-    if (
-      !import.meta.env.DEV ||
-      spaceId ||
-      new URLSearchParams(location.search).get('source') !== 'book'
-    )
-      return;
-    const days = Array.from({ length: 184 }, (_, i) => ({
-      local_date: new Date(Date.UTC(2026, 6, i + 1)).toISOString().slice(0, 10),
-      credited_focus_seconds: 600 * ((i % 31) + 1),
-      checkin_completed: i % 31 >= 5,
-    })).filter((_, i) => i % 7 < 3 && i < 176);
-    const months = Array.from({ length: 6 }, (_, i) =>
-      days
-        .filter((d) => Number(d.local_date.slice(5, 7)) === i + 7)
-        .reduce((v, d) => v + d.credited_focus_seconds, 0),
-    );
-    return {
-      name: '演示成员',
-      space: '模拟空间',
-      timezone: 'Asia/Shanghai',
-      end: '2026-12-23',
-      personal: [
-        {
-          achievement_id: 'sample',
-          achievement_type: 'promise_keeper',
-          attained_stage: 3,
-          earned_at: '2026-08-07T12:00:00Z',
-        },
-      ],
-      shared: [
-        {
-          achievement_id: 'sample-three',
-          achievement_type: 'fellow_travelers',
-          attained_stage: 1,
-          earned_at: '2026-10-18T12:00:00Z',
-          participants: ['演示成员', '小林', '阿澈'].map((display_name) => ({
-            display_name,
-            member_id: display_name,
-            participation_days: 1,
-          })),
-        },
-      ],
-      days,
-      months,
-      seconds: months.reduce((a, b) => a + b, 0),
-    };
-  });
-
+  const [year, setYear] = useState<Year>();
   const [lit, setLit] = useState(false);
   const [pull, setPull] = useState(0);
   const start = useRef<{ id: number; y: number } | null>(null);
   const distance = useRef(0);
   const dragged = useRef(false);
-  const localSnapshot =
-    !spaceId &&
-    import.meta.env.DEV &&
-    new URLSearchParams(window.location.search).get('source') === 'local';
-  const [data, setData] = useState<AnnualReviewData>();
   const [dataError, setDataError] = useState(false);
   useEffect(() => {
     if (spaceId) {
@@ -89,23 +31,7 @@ function Review({ spaceId }: { spaceId?: string }) {
         active = false;
       };
     }
-    if (!localSnapshot) return;
-    const controller = new AbortController();
-    fetch('/__local/annual-review', {
-      cache: 'no-store',
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        if (!response.ok) throw new Error('Snapshot unavailable');
-        return annualReviewDataSchema.parse(await response.json());
-      })
-      .then(setData)
-      .catch(() => {
-        if (!controller.signal.aborted) setDataError(true);
-      });
-    return () => controller.abort();
-  }, [localSnapshot, spaceId]);
-
+  }, [spaceId]);
   function finish(event: PointerEvent<HTMLButtonElement>, cancelled = false) {
     if (start.current?.id !== event.pointerId) return;
     if (!cancelled && distance.current >= 30) setLit((value) => !value);
@@ -129,11 +55,7 @@ function Review({ spaceId }: { spaceId?: string }) {
         >
           友间<span> / ANNUAL REVIEW</span>
         </a>
-        <span>
-          {data
-            ? `${data.spaceName} / ${data.displayName} · 2026 阶段回顾`
-            : '2026 年度回顾'}
-        </span>
+        <span>2026 年度回顾</span>
       </header>
       <div className="annual-review__scene">
         <div className="annual-review__intro" aria-hidden={lit}>
@@ -205,7 +127,7 @@ function Review({ spaceId }: { spaceId?: string }) {
           </p>
         </div>
         {lit &&
-          ((spaceId && !year) || (localSnapshot && !data) ? (
+          (!year ? (
             <section className="annual-review__memories" role="status">
               <h2>
                 {dataError ? '真实数据暂不可用' : '正在整理这一年的记录…'}
@@ -219,7 +141,7 @@ function Review({ spaceId }: { spaceId?: string }) {
           ) : (
             <AnnualReviewStory
               year={year}
-              data={data}
+
               onReplay={() => setLit(false)}
             />
           ))}

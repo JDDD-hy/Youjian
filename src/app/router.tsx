@@ -40,15 +40,6 @@ const AnnualReviewPage = lazyRoute('annual-review', () =>
 export const router = createBrowserRouter(
   [
     { path: '/', element: <WelcomePage /> },
-    ...(import.meta.env.DEV
-      ? [
-          {
-            path: '/annual-review',
-            element: <AnnualReviewPage />,
-            errorElement: <RouteErrorPage />,
-          },
-        ]
-      : []),
     { path: '/create', element: <CreateSpacePage /> },
     { path: '/join', element: <JoinWaitingPage /> },
     { path: '/transfer', element: <IdentityTransferPage /> },
