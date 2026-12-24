@@ -39,9 +39,11 @@ describe('annual review opening', () => {
     expect(
       screen.queryByRole('region', { name: '年度回顾' }),
     ).not.toBeInTheDocument();
+    expect(handle).toHaveAccessibleName('点亮年终总结');
     pointer('pointerdown', 0);
     pointer('pointermove', 60);
     pointer('pointercancel', 60);
+    expect(handle).toHaveAccessibleName('点亮年终总结');
     expect(
       screen.queryByRole('region', { name: '年度回顾' }),
     ).not.toBeInTheDocument();

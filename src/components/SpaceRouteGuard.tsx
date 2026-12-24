@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, Navigate, Outlet, useMatch, useParams } from 'react-router-dom';
 import { loadMembership, readCachedMembership } from '../lib/membership';
@@ -85,5 +86,11 @@ export function SpaceRouteGuard() {
         </section>
       </main>
     );
-  return annual ? <Outlet /> : <AppShell />;
+  return annual ? (
+    <Suspense fallback={<PageLoader />}>
+      <Outlet />
+    </Suspense>
+  ) : (
+    <AppShell />
+  );
 }

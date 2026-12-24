@@ -82,3 +82,77 @@ it('leaves an empty year empty', async () => {
     personal: [],
   });
 });
+
+it('selects only the member’s in-window unlock and sums credited days through the cutoff', async () => {
+  fixture();
+  const participant = {
+    member_id: 'self',
+    display_name: 'A',
+    participation_days: 1,
+  };
+  const other = { ...participant, member_id: 'other' };
+  const event = {
+    earned_at: '2026-07-10T00:00:00Z',
+    participants: [participant],
+    is_unlock: true,
+  };
+  const wrap = (data: unknown) => ({
+    data,
+    serverNow: '2026-08-01T00:00:00Z',
+    requestId: 'test',
+  });
+  mock
+    .mockResolvedValueOnce(
+      wrap({
+        space: { id: 's' },
+        me: { member_id: 'self', profile_timezone: 'Asia/Shanghai' },
+      }),
+    )
+    .mockResolvedValueOnce(
+      wrap({ space_id: 's', items: [], next_cursor: null }),
+    )
+    .mockResolvedValueOnce(
+      wrap({
+        space_id: 's',
+        items: [
+          {
+            achievement_id: 'a',
+            achievement_type: 'focus_relay',
+            earned_at: '2027-01-01T00:00:00Z',
+            participants: [participant, other],
+            events: [
+              { ...event, earned_at: '2027-01-01T00:00:00Z' },
+              {
+                ...event,
+                earned_at: '2026-07-22T00:00:00Z',
+                participants: [other],
+              },
+              event,
+            ],
+          },
+        ],
+        next_cursor: null,
+      }),
+    );
+  for (const m of ['07', '08'])
+    mock.mockResolvedValueOnce(
+      wrap({
+        space_id: 's',
+        timezone: 'Asia/Shanghai',
+        view: 'mine',
+        period: 'monthly',
+        anchor_local_date: '2026-' + m + '-01',
+        credited_focus_seconds: 100,
+        days: [
+          { local_date: '2026-' + m + '-02', credited_focus_seconds: 100 },
+        ],
+      }),
+    );
+  const result = await loadYear('s');
+  expect(result.shared[0]).toMatchObject({
+    earned_at: event.earned_at,
+    participants: [participant],
+  });
+  expect(result.months).toEqual([100, 0]);
+  expect(result.seconds).toBe(100);
+});

@@ -27,14 +27,34 @@ export async function loadYear(spaceId: string) {
       const page = parseAchievementListResponse(result.data);
       assertRouteSpace(spaceId, page.space_id, 'annual_awards');
       for (const a of page.items) {
-        const day = date(a.earned_at);
-        if (day < '2026-07-01' || day > end || a.is_unlock === false) continue;
-        if (
-          !personal &&
-          !a.participants?.some((p) => p.member_id === me.member_id)
-        )
-          continue;
-        items.set(a.card_key ?? a.achievement_type, a);
+        const key = a.card_key ?? a.achievement_type;
+        // Card-level participants may span several different unlocks.
+        for (const event of a.events ?? [a]) {
+          if (
+            event.is_unlock === false ||
+            event.notification_eligible === false
+          )
+            continue;
+          const day = date(event.earned_at);
+          if (day < '2026-07-01' || day > end) continue;
+          if (
+            !personal &&
+            !event.participants?.some((p) => p.member_id === me.member_id)
+          )
+            continue;
+          const previous = items.get(key);
+          if (
+            previous &&
+            Date.parse(previous.earned_at) >= Date.parse(event.earned_at)
+          )
+            continue;
+          items.set(key, {
+            ...a,
+            earned_at: event.earned_at,
+            participants: event.participants,
+            metadata: event.metadata ?? a.metadata,
+          });
+        }
       }
       cursor = page.next_cursor;
     } while (cursor);
@@ -80,6 +100,11 @@ export async function loadYear(spaceId: string) {
         d.local_date >= '2026-07-01' &&
         d.local_date <= end,
     );
+  const totals = months.map((_, i) =>
+    days
+      .filter((d) => Number(d.local_date.slice(5, 7)) === 7 + i)
+      .reduce((sum, d) => sum + d.credited_focus_seconds, 0),
+  );
   return {
     name: me.display_name,
     space: space.name,
@@ -88,7 +113,7 @@ export async function loadYear(spaceId: string) {
     personal,
     shared,
     days,
-    months: months.map((m) => m.credited_focus_seconds),
-    seconds: months.reduce((s, m) => s + m.credited_focus_seconds, 0),
+    months: totals,
+    seconds: totals.reduce((s, m) => s + m, 0),
   };
 }
